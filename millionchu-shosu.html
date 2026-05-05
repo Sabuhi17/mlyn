@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kim Milyonçu Olmaq İstəyir? | Ünsiyyət Mədəniyyəti</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f8f7f4;
+    --bg2: #fff;
+    --bg3: #f0eeea;
+    --text: #1a1a18;
+    --text2: #5a5a58;
+    --text3: #9a9a98;
+    --border: rgba(0,0,0,0.12);
+    --border2: rgba(0,0,0,0.22);
+    --teal50: #E1F5EE;
+    --teal600: #0F6E56;
+    --teal400: #1D9E75;
+    --teal200: #5DCAA5;
+    --green50: #EAF3DE;
+    --green600: #3B6D11;
+    --green400: #639922;
+    --amber50: #FAEEDA;
+    --amber400: #EF9F27;
+    --amber600: #854F0B;
+    --red50: #FCEBEB;
+    --red400: #E24B4A;
+    --red600: #A32D2D;
+    --purple50: #EEEDFE;
+    --purple400: #7F77DD;
+    --purple600: #534AB7;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --bg2: #252523;
+      --bg3: #2e2e2c;
+      --text: #f0eeea;
+      --text2: #a8a8a6;
+      --text3: #686866;
+      --border: rgba(255,255,255,0.1);
+      --border2: rgba(255,255,255,0.2);
+      --teal50: #04342C;
+      --teal600: #9FE1CB;
+      --teal400: #1D9E75;
+      --teal200: #085041;
+      --green50: #173404;
+      --green600: #C0DD97;
+      --green400: #639922;
+      --amber50: #412402;
+      --amber400: #EF9F27;
+      --amber600: #FAC775;
+      --red50: #501313;
+      --red400: #E24B4A;
+      --red600: #F7C1C1;
+      --purple50: #26215C;
+      --purple400: #7F77DD;
+      --purple600: #CECBF6;
+    }
+  }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1rem 3rem; }
+  .container { width: 100%; max-width: 680px; }
+  .header { text-align: center; margin-bottom: 1.5rem; }
+  .header h1 { font-size: 22px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; }
+  .header .sub { font-size: 13px; color: var(--text2); margin-top: 4px; }
+  .prize-bar { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; margin-bottom: 1.5rem; }
+  .pp { font-size: 11px; padding: 2px 9px; border-radius: 20px; border: 0.5px solid var(--border); color: var(--text3); background: var(--bg3); transition: all 0.25s; }
+  .pp.passed { background: var(--green50); color: var(--green600); border-color: var(--green400); }
+  .pp.active { background: var(--teal50); color: var(--teal600); border-color: var(--teal200); font-weight: 600; transform: scale(1.06); }
+  .pp.safe { border-style: dashed; border-color: var(--amber400); }
+  .qcard { background: var(--bg2); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+  .qmeta { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 10px; background: var(--bg3); border: 0.5px solid var(--border); color: var(--text3); }
+  .badge.cat { color: var(--purple600); background: var(--purple50); border-color: var(--purple400); }
+  .qnum { font-size: 11px; color: var(--text3); margin-left: auto; }
+  .qtxt { font-size: 15px; color: var(--text); line-height: 1.65; font-weight: 500; }
+  .ogrid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 1rem; }
+  @media (max-width: 480px) { .ogrid { grid-template-columns: 1fr; } }
+  .obtn { background: var(--bg2); border: 0.5px solid var(--border2); border-radius: var(--radius-md); padding: 11px 13px; text-align: left; cursor: pointer; font-size: 13px; color: var(--text); display: flex; gap: 8px; align-items: flex-start; transition: background 0.15s, border-color 0.15s; line-height: 1.5; width: 100%; font-family: inherit; }
+  .obtn:hover:not(:disabled) { background: var(--bg3); border-color: var(--border2); }
+  .obtn:disabled { cursor: default; }
+  .obtn.correct { background: var(--green50); border-color: var(--green400); color: var(--green600); }
+  .obtn.wrong { background: var(--red50); border-color: var(--red400); color: var(--red600); }
+  .obtn.removed { opacity: 0.2; pointer-events: none; }
+  .obtn.highlight { background: var(--amber50); border-color: var(--amber400); color: var(--amber600); }
+  .oltr { font-weight: 600; min-width: 16px; opacity: 0.6; }
+  .lls { display: flex; gap: 8px; justify-content: center; margin-bottom: 1rem; flex-wrap: wrap; }
+  .ll { padding: 8px 16px; border-radius: var(--radius-md); border: 0.5px solid var(--border2); background: var(--bg2); font-size: 12px; cursor: pointer; color: var(--text); display: flex; align-items: center; gap: 6px; transition: background 0.15s; font-family: inherit; }
+  .ll:hover:not(:disabled):not(.used) { background: var(--bg3); }
+  .ll.used { opacity: 0.25; pointer-events: none; }
+  .ll-icon { font-size: 14px; }
+  .acts { display: flex; gap: 9px; justify-content: center; flex-wrap: wrap; }
+  .abtn { padding: 9px 22px; border-radius: var(--radius-md); border: 0.5px solid var(--border2); background: var(--bg2); font-size: 13px; cursor: pointer; color: var(--text); transition: background 0.15s; font-family: inherit; }
+  .abtn:hover { background: var(--bg3); }
+  .abtn.primary { background: var(--teal400); color: #fff; border-color: var(--teal400); }
+  .abtn.primary:hover { background: var(--teal600); }
+  .popup { background: var(--bg3); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1rem; font-size: 13px; line-height: 1.65; color: var(--text2); }
+  .popup-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .res { text-align: center; padding: 2.5rem 1rem; }
+  .res-icon { font-size: 40px; margin-bottom: 12px; }
+  .res-t { font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .res-s { font-size: 14px; color: var(--text2); margin-bottom: 1rem; line-height: 1.65; }
+  .res-p { font-size: 28px; font-weight: 600; color: var(--teal400); margin-bottom: 1.5rem; }
+  .res-stat { display: inline-flex; gap: 1.5rem; background: var(--bg3); border-radius: var(--radius-md); padding: 10px 20px; font-size: 13px; color: var(--text2); margin-bottom: 1.5rem; }
+  .res-stat span b { color: var(--text); font-weight: 600; }
+  .walk-note { font-size: 12px; color: var(--text3); text-align: center; margin-bottom: 8px; }
+  .divider { height: 0.5px; background: var(--border); margin: 1rem 0; }
+  .q-progress { font-size: 11px; color: var(--text3); text-align: center; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Kim milyonçu olmaq istəyir?</h1>
+    <p class="sub">İdarəetmədə ünsiyyət mədəniyyəti &nbsp;·&nbsp; 2-ci kurs &nbsp;·&nbsp; 150 sual bankı</p>
+  </div>
+  <div id="prizes" class="prize-bar"></div>
+  <div id="app"></div>
+</div>
+
+<script>
+const PRIZES = ["100₼","200₼","300₼","500₼","1.000₼","2.000₼","4.000₼","8.000₼","16.000₼","32.000₼","64.000₼","125.000₼","250.000₼","500.000₼","1.000.000₼"];
+const SAFE = [4, 9];
+const LETTERS = ["A","B","C","D"];
+
+const ALL_Q = [
+  // ── Əsas anlayışlar (d=1)
+  {q:"Formal ünsiyyət nədir?",o:["Dostlarla söhbət","Rəsmi iş mühitindəki ünsiyyət","Sosial mediada yazışma","Ailə münaqişəsi"],a:1,cat:"Əsas anlayış",d:1},
+  {q:"Qeyri-formal ünsiyyətə aid olan hansıdır?",o:["Əmr-sərəncam","Həmkarlarla zarafat","İş hesabatı","Protokol"],a:1,cat:"Əsas anlayış",d:1},
+  {q:"Ünsiyyət mədəniyyətinin əsas elementi hansıdır?",o:["Yüksək səslə danışmaq","Qarşılıqlı hörmət","Çox danışmaq","Sürətli cavab vermək"],a:1,cat:"Əsas anlayış",d:1},
+  {q:"Bədən dili hansı ünsiyyət növünə aiddir?",o:["Şifahi","Yazılı","Qeyri-verbal","Formal"],a:2,cat:"Ünsiyyət növləri",d:1},
+  {q:"Aktiv dinləmə nə deməkdir?",o:["Tez cavab hazırlamaq","Diqqətlə qulaq asıb başa düşmək","Qeyd aparmaq","Sual verməmək"],a:1,cat:"Bacarıqlar",d:1},
+  {q:"\"Feedback\" (rəy bildirmə) niyə vacibdir?",o:["Vaxt öldürmək üçün","Ünsiyyətin effektivliyini yoxlamaq üçün","Rəis qarşısında görünmək üçün","Qaydalara uymaq üçün"],a:1,cat:"İdarəetmə",d:1},
+  {q:"Rəsmi iş məktubunda \"Hörmətlə\" ifadəsi nəyi bildirir?",o:["Qəzəbi","Formal bağlanışı","Dostluq hissini","Tərəddüdü"],a:1,cat:"Yazılı ünsiyyət",d:1},
+  {q:"Ünsiyyətin əsas funksiyası hansıdır?",o:["Vaxt öldürmək","Məlumat mübadiləsi","Mübahisə etmək","Sükut saxlamaq"],a:1,cat:"Əsas anlayış",d:1},
+  {q:"Korporativ mühitdə «dress code» nəyə aiddir?",o:["Qeyri-verbal ünsiyyətə","Şifahi ünsiyyətə","Yazılı ünsiyyətə","Elektron ünsiyyətə"],a:0,cat:"İş mədəniyyəti",d:1},
+  {q:"İş yerində göz təması nə ifadə edir?",o:["Düşmənçilik","Diqqət və inam","Yorğunluq","Biganəlik"],a:1,cat:"Qeyri-verbal",d:1},
+  {q:"Şifahi ünsiyyətdə ən vacib element hansıdır?",o:["Uzunluq","Aydınlıq","Sürət","Səs tonu"],a:1,cat:"Ünsiyyət növləri",d:1},
+  {q:"\"Memo\" nədir?",o:["Dostlara yazılan məktub","Daxili rəsmi yazılı bildiriş","Xarici müştəriyə cavab","Şifahi tapşırıq"],a:1,cat:"Yazılı ünsiyyət",d:1},
+  {q:"İş danışıqlarında ilk əl sıxma kimin tərəfindən olmalıdır?",o:["Hər zaman qonağın","Hər zaman ev sahibinin","Adətən yüksək vəzifəlinin","Hər zaman kişinin"],a:2,cat:"İş mədəniyyəti",d:1},
+  {q:"Empatiya ünsiyyətdə nə üçün vacibdir?",o:["Daha çox danışmaq üçün","Qarşı tərəfi anlamaq üçün","Mübahisə qazanmaq üçün","Sükut saxlamaq üçün"],a:1,cat:"Bacarıqlar",d:1},
+  {q:"İş yerindəki ünsiyyətdə «etika» nə deməkdir?",o:["Hər şeyi danışmaq","Davranış normaları","Yalnız yazılı qaydalar","Sürətli qərar vermək"],a:1,cat:"Etika",d:1},
+
+  // ── Ünsiyyət növləri (d=1-2)
+  {q:"Şaquli ünsiyyət hansı istiqamətdə ola bilər?",o:["Yalnız yuxarıdan aşağı","Yalnız aşağıdan yuxarı","Hər iki istiqamətdə","Üfüqi"],a:2,cat:"Ünsiyyət növləri",d:1},
+  {q:"Üfüqi ünsiyyət kimlərarasında baş verir?",o:["Direktor və müavin","Eyni səviyyəli işçilər","Müştəri və satıcı","Müəllim və tələbə"],a:1,cat:"Ünsiyyət növləri",d:1},
+  {q:"Elektron poçt hansı ünsiyyət növüdür?",o:["Şifahi formal","Yazılı formal","Qeyri-verbal","Şifahi qeyri-formal"],a:1,cat:"Ünsiyyət növləri",d:1},
+  {q:"Video konfrans hansı ünsiyyət kanalına aiddir?",o:["Yalnız şifahi","Yalnız yazılı","Kombinə edilmiş","Qeyri-verbal"],a:2,cat:"Ünsiyyət növləri",d:2},
+  {q:"\"Grapevine\" (qeyri-rəsmi şəbəkə) ünsiyyəti nədir?",o:["Rəsmi kanal","Şayiə və qeyri-rəsmi məlumat axını","Rəhbərin əmri","Korporativ xəbər bülleteni"],a:1,cat:"Ünsiyyət növləri",d:2},
+  {q:"İşçinin rəhbərə fikir bildirməsi hansı ünsiyyət istiqamətidir?",o:["Aşağıdan yuxarı şaquli","Yuxarıdan aşağı şaquli","Üfüqi","Diaqonal"],a:0,cat:"Ünsiyyət növləri",d:2},
+  {q:"Müxtəlif şöbə rəhbərləri arasında ünsiyyət hansı növdür?",o:["Şaquli","Üfüqi","Aşağıdan yuxarı","Diaqonal"],a:3,cat:"Ünsiyyət növləri",d:2},
+  {q:"Yazılı ünsiyyətin şifahi ünsiyyətdən üstünlüyü nədir?",o:["Daha sürətlidir","Sənəd kimi qalır","Daha emosionaldır","Ucuzdur"],a:1,cat:"Ünsiyyət növləri",d:2},
+  {q:"Proxemics nəyi öyrənir?",o:["Dil qaydaları","Şəxslər arası məsafə","Göz tərəpişi","Jestlər"],a:1,cat:"Qeyri-verbal",d:2},
+  {q:"Paralinguistik elementlərə aid olan hansıdır?",o:["Söz seçimi","Bədən duruşu","Səs tonu və sürəti","Paltar"],a:2,cat:"Qeyri-verbal",d:2},
+
+  // ── İdarəetmə ünsiyyəti (d=2)
+  {q:"Effektiv idarəetmə ünsiyyətinin ən mühüm xüsusiyyəti hansıdır?",o:["Uzun və ətraflı olmaq","Aydın, dəqiq və vaxtında olmaq","Texniki terminlərlə dolmaq","Yalnız yazılı formada olmaq"],a:1,cat:"İdarəetmə",d:2},
+  {q:"Rəhbər işçilərə tapşırıq verərkən ən vacib nədir?",o:["Tez danışmaq","Aydın izah etmək","Çox misal gətirmək","Yalnız yazılı vermək"],a:1,cat:"İdarəetmə",d:2},
+  {q:"\"Open door policy\" nədir?",o:["Qapını açıq saxlamaq vərdişi","İşçilərin rəhbərlə sərbəst ünsiyyət qurması","Ofisi açıq planlaşdırmaq","Görüş otağını boş saxlamaq"],a:1,cat:"İdarəetmə",d:2},
+  {q:"Konstruktiv tənqid nə deməkdir?",o:["Hər şeyi tənqid etmək","Həll yolu təklif edərək tənqid","Açıq şəkildə aqressiv tənqid","Susmaq"],a:1,cat:"İdarəetmə",d:2},
+  {q:"İşçi motivasiyasında ünsiyyətin rolu nədir?",o:["Heç bir rolu yoxdur","Həlledici rol oynayır","Yalnız maaş vacibdir","Çox az əhəmiyyəti var"],a:1,cat:"İdarəetmə",d:2},
+  {q:"Müşavirədə (iclasda) sözü kim açır?",o:["Ən yaşlı iştirakçı","Adətən iclasın sədri","Hər kəs eyni vaxtda","Ən son gələn"],a:1,cat:"İdarəetmə",d:2},
+  {q:"\"Brainstorming\" sessiyasında qayda nədir?",o:["Yalnız rəhbər danışır","Heç bir fikir tənqid edilmir","Yazılı şəkildə aparılır","Maksimum 5 dəqiqə davam edir"],a:1,cat:"İdarəetmə",d:2},
+  {q:"İşçilər arasında konflikt zamanı rəhbər nə etməlidir?",o:["Görmürdən gəlmək","Vasitəçi kimi hər iki tərəfi dinləmək","Yalnız güclünü müdafiə etmək","Hər ikisini cəzalandırmaq"],a:1,cat:"İdarəetmə",d:2},
+  {q:"Rəsmi hesabatda (report) ilk bölmə adətən nə olur?",o:["Nəticə","İcmal (summary/executive summary)","Tövsiyələr","Əlavələr"],a:1,cat:"Yazılı ünsiyyət",d:2},
+  {q:"İş görüşməsindən sonra «follow-up» e-poçtu nə üçün göndərilir?",o:["Sadəcə ənənədir","Razılaşmaları təsdiqləmək üçün","Dostluğu göstərmək üçün","Boş vaxtı doldurmaq üçün"],a:1,cat:"İdarəetmə",d:2},
+
+  // ── Mədəni fərqlər və beynəlxalq ünsiyyət (d=2-3)
+  {q:"Yüksək kontekstli mədəniyyətlərə (high-context) aid olan hansıdır?",o:["ABŞ","Almaniya","Yaponiya","İsveçrə"],a:2,cat:"Mədəni fərqlər",d:2},
+  {q:"Aşağı kontekstli mədəniyyətlərdə (low-context) ünsiyyət necədir?",o:["Dolayı və mənalı","Birbaşa və açıq","Simvollara dayalı","Sükuta əsaslanan"],a:1,cat:"Mədəni fərqlər",d:2},
+  {q:"Beynəlxalq iş mühitində ən çox istifadə edilən dil hansıdır?",o:["Fransız","Mandarin","İngilis","Alman"],a:2,cat:"Mədəni fərqlər",d:1},
+  {q:"Yaponiyada iş kartını (meishi) necə təqdim etmək olar?",o:["Bir əllə ataraq","İki əllə hörmətlə","Masanın üzərinə qoyaraq","Cibdən çəkərək ataraq"],a:1,cat:"Mədəni fərqlər",d:2},
+  {q:"Ərəb iş mühitindəki görüşlərə nə xarakterikdir?",o:["Dəqiq vaxt planlaması","Şəxsi münasibət qurulana qədər işdən danışmamaq","Qısa və formal olmaq","Əl sıxışmaqdan imtina"],a:1,cat:"Mədəni fərqlər",d:3},
+  {q:"«Cross-cultural communication» nə deməkdir?",o:["Daxili korporativ ünsiyyət","Fərqli mədəniyyətlər arası ünsiyyət","Şöbələrarası ünsiyyət","Yalnız yazılı ünsiyyət"],a:1,cat:"Mədəni fərqlər",d:2},
+
+  // ── Münaqişə və danışıqlar (d=2-3)
+  {q:"«Win-win» danışıq strategiyası nə deməkdir?",o:["Bir tərəfin qazanması","Hər iki tərəfin fayda əldə etməsi","Kompromissiz nəticə","Məhkəmə yolu"],a:1,cat:"Danışıqlar",d:2},
+  {q:"Münaqişənin həllinin birinci addımı nədir?",o:["Mübahisəni artırmaq","Problemi düzgün müəyyən etmək","Tərəflərdən birini məcbur etmək","Üçüncü tərəfi çağırmaq"],a:1,cat:"Münaqişə",d:2},
+  {q:"«BATNA» danışıqlarda nə deməkdir?",o:["Ən yaxşı alternativ anlaşma","Danışıq üçün büdcə","Texniki müqavilə şərtləri","Vaxt limiti"],a:0,cat:"Danışıqlar",d:3},
+  {q:"Passiv-aqressiv ünsiyyət nədir?",o:["Açıq mübahisə","Dolayı yollarla narazılıq bildirmək","Dostluq hissi","Açıq razılıq"],a:1,cat:"Münaqişə",d:3},
+  {q:"Asertiv ünsiyyət nə deməkdir?",o:["Aqressiv olmaq","Öz fikirlərini hörmətlə bildirmək","Susmaq","Hər şeyə razı olmaq"],a:1,cat:"Bacarıqlar",d:2},
+
+  // ── Rəqəmsal ünsiyyət (d:2)
+  {q:"İş e-poçtunda «CC» nə deməkdir?",o:["Cavab ver","Nüsxə göndər","Şifrələ","Sifarişi ləğv et"],a:1,cat:"Rəqəmsal ünsiyyət",d:1},
+  {q:"«Netiquette» nədir?",o:["İnternet sürəti","Onlayn ünsiyyət etikası","Şəbəkə avadanlığı","E-poçt şablonu"],a:1,cat:"Rəqəmsal ünsiyyət",d:2},
+  {q:"İş mesajında «ASAP» nə deməkdir?",o:["Mümkün qədər tez","Bir həftə ərzində","Mümkün qədər gec","Lazım deyil"],a:0,cat:"Rəqəmsal ünsiyyət",d:1},
+  {q:"Zoom görüşündə mikrofonu kəsmənin əsas səbəbi nədir?",o:["Batareyanı qorumaq","Fon küyünü aradan qaldırmaq","Kamera keyfiyyətini artırmaq","İnternet sürətini artırmaq"],a:1,cat:"Rəqəmsal ünsiyyət",d:1},
+  {q:"İş e-poçtunda «BCC» nə üçün istifadə edilir?",o:["Gizli nüsxə göndərmək","Faylı əlavə etmək","Cavab vermək","Silmək"],a:0,cat:"Rəqəmsal ünsiyyət",d:2},
+  {q:"Sosial mediada korporativ hesabın fərqi nədir?",o:["Şəxsi hisslər paylaşılır","Peşəkar korporativ mesajlar verilir","Şəkillərin keyfiyyəti vacibdir","Yalnız reklam verilir"],a:1,cat:"Rəqəmsal ünsiyyət",d:2},
+  {q:"İş qrupundakı mesajlarda qısaltmalar (slang) istifadəsi niyə tövsiyə edilmir?",o:["Vaxt aparır","Hər kəs anlamaya bilər","Çox uzundur","Parollar bloklanır"],a:1,cat:"Rəqəmsal ünsiyyət",d:2},
+
+  // ── Prezentasiya bacarıqları (d=2-3)
+  {q:"Effektiv prezentasiyanın əsas elementi hansıdır?",o:["Çoxlu slayd","Aydın quruluş və məzmun","Rəngli şəkillər","Uzun müddət"],a:1,cat:"Prezentasiya",d:2},
+  {q:"«7x7 qaydası» prezentasiyada nəyi bildirir?",o:["7 slayd, 7 nöqtə","Slaydda max 7 sətir, hər sətirdə max 7 söz","7 dəqiqə danışıq","7 şəkil"],a:1,cat:"Prezentasiya",d:2},
+  {q:"Auditoriyanı cəlb etmək üçün ən yaxşı üsul hansıdır?",o:["Yalnız oxumaq","Sual-cavab, misal, interaksiya","Sürətli danışmaq","Çoxlu mətn"],a:1,cat:"Prezentasiya",d:2},
+  {q:"Publika qarşısında çıxış edərkən nəyi etməməli?",o:["Göz təması qurmaq","Aydın danışmaq","Notlara baxaraq oxumaq","Fasilə vermək"],a:2,cat:"Prezentasiya",d:2},
+  {q:"\"Elevator pitch\" nədir?",o:["Asansör şirkəti","30-60 saniyəlik qısa özütəqdimetmə","Uzun iş danışığı","Texniki hesabat"],a:1,cat:"Prezentasiya",d:2},
+
+  // ── Ümumi dünya görüşü — Bilik (d=1)
+  {q:"Dünyada ən çox danışılan dil hansıdır?",o:["İspan","İngilis","Mandarin Çin dili","Ərəb"],a:2,cat:"Ümumi bilik",d:1},
+  {q:"BDU-nun açılışı nədir?",o:["Bakı Dövlət Universiteti","Birləşmiş Dövlətlər Unikal","Bakı Diplomatik Uğuru","Birinci Dövlət Universiteti"],a:0,cat:"Ümumi bilik",d:1},
+  {q:"Azərbaycanın paytaxtı hansı şəhərdir?",o:["Gəncə","Şuşa","Bakı","Naxçıvan"],a:2,cat:"Ümumi bilik",d:1},
+  {q:"UNESCO nəyin abbreviaturasıdır?",o:["Təhsil, elm və mədəniyyət üzrə BMT təşkilatı","Dünya Ticarət Təşkilatı","Beynəlxalq Valyuta Fondu","NATO-nun qolu"],a:0,cat:"Ümumi bilik",d:1},
+  {q:"Dünyada ən çox istifadə edilən sosial media platforması hansıdır?",o:["Instagram","TikTok","Facebook","YouTube"],a:2,cat:"Ümumi bilik",d:1},
+  {q:"HR şöbəsi nə ilə məşğul olur?",o:["Mühasibatlıq","İnsan resursları idarəetməsi","İT xidmətləri","Marketinq"],a:1,cat:"Ümumi bilik",d:1},
+  {q:"Orta statistik insan gündə neçə söz söyləyir?",o:["2.000","7.000","16.000","50.000"],a:2,cat:"Ümumi bilik",d:2},
+  {q:"LinkedIn nə üçün istifadə edilir?",o:["Video paylaşmaq","Peşəkar şəbəkə qurmaq","Oyun oynamaq","Xəbər oxumaq"],a:1,cat:"Ümumi bilik",d:1},
+  {q:"PowerPoint hansı şirkətin məhsuludur?",o:["Apple","Google","Microsoft","Adobe"],a:2,cat:"Ümumi bilik",d:1},
+  {q:"SWOT analizi nədir?",o:["Satış texnikası","Güclü, zəif tərəflər, imkanlar, təhdidlər","Maliyyə hesabatı","Müştəri sorğusu"],a:1,cat:"Ümumi bilik",d:1},
+  {q:"Dünyada ən çox oxunan qəzet hansıdır?",o:["New York Times","The Guardian","Yomiuri Shimbun","The Times"],a:2,cat:"Ümumi bilik",d:2},
+  {q:"TED açılışı nədir?",o:["Texnologiya, Əyləncə, Dizayn","Texniki İqtisadi Direktivlər","Tərəfdaşlıq Elmi Dialoqu","Ticarət Ekspert Direktoru"],a:0,cat:"Ümumi bilik",d:2},
+  {q:"İngilis dilindəki «agenda» sözü Azərbaycan dilində nə deməkdir?",o:["Müqavilə","İclas gündəliyi","Hesabat","Təlim"],a:1,cat:"Terminologiya",d:1},
+  {q:"«Stakeholder» kimdir?",o:["Yalnız səhmdar","Layihədə maraqlı tərəf","Mühasib","Müştəri xidməti işçisi"],a:1,cat:"Terminologiya",d:2},
+  {q:"KPI nə deməkdir?",o:["Korporativ Plan İnformasiyası","Əsas Performans Göstəricisi","Keyfiyyət Planı İnventarı","Korporativ Protokol İdarəetmə"],a:1,cat:"Terminologiya",d:2},
+
+  // ── Etika və peşəkarlıq (d=2-3)
+  {q:"İş etikasının pozulmasına nümunə hansıdır?",o:["Vaxtında gəlmək","Sənədləri saxtalaşdırmaq","Həmkarlarla əməkdaşlıq","Müştəriyə hörmət"],a:1,cat:"Etika",d:2},
+  {q:"«Konfidensial məlumat» nə deməkdir?",o:["Hamıya açıq məlumat","Gizli saxlanılmalı məlumat","İctimai xəbər","Köhnə arxiv"],a:1,cat:"Etika",d:1},
+  {q:"İş yerindəki cinsi qısnamaya (harassment) nə etmək lazımdır?",o:["Susmaq","Rəsmi şikayət bildirmək","Özü həll etməyə çalışmaq","İşi tərk etmək"],a:1,cat:"Etika",d:2},
+  {q:"Şirkətin siri (ticarət sirri) nə deməkdir?",o:["Şirkət loqosu","Rəqabət üstünlüyü verən gizli məlumat","Korporativ xəbər bülleteni","İşçi siyahısı"],a:1,cat:"Etika",d:2},
+  {q:"Whistleblowing nədir?",o:["Fitnes trenajoru","Qanun pozuntusunu ictimaiyyətə bildirmək","Korporativ oyun","Marketinq texnikası"],a:1,cat:"Etika",d:3},
+
+  // ── Psixologiya və ünsiyyət (d=2-3)
+  {q:"«Halo effekti» ünsiyyətdə nəyi bildirir?",o:["Bir xüsusiyyətin ümumi mənfi qiymətə yol açması","Bir xüsusiyyətin bütün şəxsiyyəti müsbət görməyə səbəb olması","Xoş görünmənin rolu yoxdur","Gözlər danışır"],a:1,cat:"Psixologiya",d:3},
+  {q:"Stereotip düşüncə ünsiyyətdə nəyə mane olur?",o:["Sürəti artırır","Şəxsi anlayışa mane olur","Həmişə faydalıdır","Vaxtı azaldır"],a:1,cat:"Psixologiya",d:2},
+  {q:"«Qəzəb idarəetməsi» ünsiyyətlə necə əlaqəlidir?",o:["Əlaqəsi yoxdur","Qəzəbi idarə etmək effektiv ünsiyyəti qoruyur","Qəzəb həmişə faydalıdır","Yalnız psixoloqları maraqlandırır"],a:1,cat:"Psixologiya",d:2},
+  {q:"Kognitiv dissonans nədir?",o:["Yaddaş zəifliyi","Ziddiyətli inanc və davranışdan yaranan narahatlıq","Dil çatışmazlığı","Səs eşitmə problemi"],a:1,cat:"Psixologiya",d:3},
+  {q:"«Dunning-Kruger effekti» nəyi izah edir?",o:["Bilgiləri artdıqca insanların daha az özgüvənli olmasını","Az biliyin çox özgüvən yaratmasını","Yaddaşın güclənməsini","Diqqətin azalmasını"],a:1,cat:"Psixologiya",d:3},
+
+  // ── Korporativ ünsiyyət strukturları (d=2-3)
+  {q:"Matriks təşkilat strukturunda işçi kimə hesabat verir?",o:["Yalnız birbaşa rəhbərə","Eyni zamanda funksional və layihə rəhbərinə","Heç kimə","Yalnız CEOya"],a:1,cat:"Təşkilat",d:3},
+  {q:"Mərkəzləşdirilmiş (centralized) idarəetmənin ünsiyyətə təsiri nədir?",o:["Qərarlar aşağı səviyyədə verilir","Məlumat axını yuxarı rəhbərlikdə cəmləşir","Hamı eyni vaxtda danışır","Ünsiyyət azalır"],a:1,cat:"Təşkilat",d:3},
+  {q:"«Flat organization» nədir?",o:["Rəhbərlik pilləkənlərinin az olduğu quruluş","Böyük iyerarxiya","Yalnız dövlət strukturları","Tam avtoritar quruluş"],a:0,cat:"Təşkilat",d:3},
+  {q:"İntranet nədir?",o:["İnternetin alternativ adı","Şirkət daxili rəqəmsal şəbəkə","Beynəlxalq protokol","Texniki avadanlıq"],a:1,cat:"Rəqəmsal ünsiyyət",d:2},
+  {q:"«Town hall» görüşü nədir?",o:["Bələdiyyə iclası","Bütün işçilərin iştirak etdiyi açıq korporativ görüş","Texniki xidmət toplantısı","İntervy forması"],a:1,cat:"İdarəetmə",d:2},
+
+  // ── Müsahibə və karyera (d=2)
+  {q:"İş müsahibəsindəki «STAR» metodu nədir?",o:["Ulduz çəkmə texnikası","Situation, Task, Action, Result cavab formatı","Sürətli cavab mövzusu","Sertifikat proqramı"],a:1,cat:"Karyera",d:2},
+  {q:"CV-də ən vacib bölmə hansıdır?",o:["Hobbilər","Şəkil","Təhsil və iş təcrübəsi","Doğum tarixi"],a:2,cat:"Karyera",d:1},
+  {q:"Müsahibədə «Özünüzü təqdim edin» sualına cavab neçə dəqiqə olmalıdır?",o:["10 dəqiqə","1-2 dəqiqə","30 saniyə","5 dəqiqə"],a:1,cat:"Karyera",d:2},
+  {q:"İş müsahibəsindən sonra nə etmək tövsiyə edilir?",o:["Nəticəni gözləmək","Minnətdarlıq məktubu göndərmək","Bir daha zəng etməmək","CV-ni yeniləmək"],a:1,cat:"Karyera",d:2},
+  {q:"Networking nə deməkdir?",o:["Kompüter şəbəkəsi qurmaq","Peşəkar əlaqə şəbəkəsi yaratmaq","Sosial mediada paylaşmaq","İnternet sürətini ölçmək"],a:1,cat:"Karyera",d:1},
+
+  // ── Müştəri ünsiyyəti (d=2)
+  {q:"CRM sistemləri nə üçündür?",o:["Mühasibat","Müştəri münasibətlərinin idarəsi","İT infrastrukturu","Logistika"],a:1,cat:"Müştəri ünsiyyəti",d:2},
+  {q:"Müştəri şikayətini idarə etməyin birinci addımı nədir?",o:["Günahı inkişaf etdirmək","Müştərini dinləmək və anlamaq","Şikayəti rədd etmək","Rəhbərə ötürmək"],a:1,cat:"Müştəri ünsiyyəti",d:2},
+  {q:"«Active listening» müştəri xidmətinə necə kömək edir?",o:["Vaxt qazandırır","Müştərinin ehtiyacını düzgün anlamağı təmin edir","Xərci azaldır","Sürəti artırır"],a:1,cat:"Müştəri ünsiyyəti",d:2},
+  {q:"Müştəriyə «xeyr» demədən alternativ təklif etmək necə adlanır?",o:["Manipulyasiya","Yumşaq rədd","Alternativ həll yolu","Əlavə satış"],a:2,cat:"Müştəri ünsiyyəti",d:2},
+
+  // ── Liderlik ünsiyyəti (d=3)
+  {q:"Transformasional lider hansı ünsiyyət üslubunu tətbiq edir?",o:["Əmr-sərəncam verən","İlham verən, motivasiya edən","Sükut saxlayan","Yalnız yazılı göstərişlər verən"],a:1,cat:"Liderlik",d:3},
+  {q:"Situational leadership nədir?",o:["Yalnız bir üslubla liderlik","Komandanın vəziyyətinə görə üslubu dəyişmək","Hər zaman demokratik olmaq","Hər zaman avtoritar olmaq"],a:1,cat:"Liderlik",d:3},
+  {q:"Emosional intellekt (EQ) liderlikdə niyə vacibdir?",o:["IQ-dan daha az əhəmiyyəti var","Hissləri idarə etmək ünsiyyəti gücləndirir","Yalnız psixologiyaya aiddir","Texniki bilik daha vacibdir"],a:1,cat:"Liderlik",d:3},
+  {q:"«Servant leadership» nədir?",o:["İşçilərin xidmət etdiyi liderlik","Liderin komandaya xidmət etdiyi yanaşma","Avtoritar idarəetmə","Maliyyə liderliyi"],a:1,cat:"Liderlik",d:3},
+
+  // ── Ümumi bilik əlavəsi
+  {q:"Albert Mehrabian-ın ünsiyyət araşdırmasına görə söz məzmunu neçə faiz təsir edir?",o:["55%","38%","7%","93%"],a:2,cat:"Ümumi bilik",d:3},
+  {q:"Dünyada ən böyük ticarət şirkəti (market cap) tarixi boyunca hansı olmuşdur?",o:["Amazon","Google","Apple","Microsoft"],a:2,cat:"Ümumi bilik",d:2},
+  {q:"«Body language» kitabının müəllifi kimdir?",o:["Dale Carnegie","Allan Pease","Stephen Covey","Malcolm Gladwell"],a:1,cat:"Ümumi bilik",d:3},
+  {q:"«How to Win Friends» kitabının müəllifi kimdir?",o:["Napoleon Hill","Dale Carnegie","Stephen Covey","Simon Sinek"],a:1,cat:"Ümumi bilik",d:2},
+  {q:"Dünyada neçə ölkə var?",o:["152","193","210","180"],a:1,cat:"Ümumi bilik",d:1},
+  {q:"Azərbaycan müstəqilliyini nə zaman bərpa etdi?",o:["1989","1990","1991","1993"],a:2,cat:"Ümumi bilik",d:1},
+  {q:"İnternetin «www» hissəsi nə deməkdir?",o:["Wide World Web","World Wide Web","Wireless World Web","Web World Wide"],a:1,cat:"Ümumi bilik",d:1},
+  {q:"Dünyada ən böyük şirkət (işçi sayına görə) hansıdır?",o:["Amazon","Walmart","Apple","Toyota"],a:1,cat:"Ümumi bilik",d:2},
+  {q:"«Soft skills» nədir?",o:["Texniki bacarıqlar","Sosial və emosional bacarıqlar","Kompüter bacarıqları","Xarici dil bilikləri"],a:1,cat:"Terminologiya",d:1},
+  {q:"«Hard skills» nəyə aiddir?",o:["Ünsiyyət bacarıqları","Ölçülə bilən texniki bacarıqlar","Emosional intellekt","Liderlik"],a:1,cat:"Terminologiya",d:1},
+  {q:"Davos forumu harada keçirilir?",o:["New York","Paris","İsveçrə","London"],a:2,cat:"Ümumi bilik",d:2},
+  {q:"Forbes siyahısı nəyi reytinqləşdirir?",o:["Ən yaxşı universiterlər","Dünyanın ən varlı insanları","Ən yaxşı şəhərlər","Ən populyar brendlər"],a:1,cat:"Ümumi bilik",d:1},
+  {q:"Dünyada ən çox danışılan ana dili hansıdır?",o:["İngilis","İspan","Mandarin Çin dili","Hind"],a:2,cat:"Ümumi bilik",d:2},
+  {q:"ISO standartları nə üçün istifadə edilir?",o:["Reklam tənzimləməsi","Beynəlxalq keyfiyyət standartları","Vergi sistemləri","Ticarət müqavilələri"],a:1,cat:"Ümumi bilik",d:2},
+  {q:"Maslowun ehtiyaclar iyerarxiyasının əsasında nə durur?",o:["Özünü reallaşdırma","Təhlükəsizlik","Fizioloji ehtiyaclar","Məxsuniyyət"],a:2,cat:"Psixologiya",d:2},
+  {q:"Peter Drucker kimdir?",o:["Kompüter mühəndisi","İdarəetmə nəzəriyyəçisi","Psixoloq","Filosof"],a:1,cat:"Ümumi bilik",d:2},
+  {q:"«Brainstorming» texnikasını kim yaradıb?",o:["Abraham Maslow","Alex Osborn","Peter Drucker","Dale Carnegie"],a:1,cat:"Ümumi bilik",d:3},
+  {q:"Qlobal istiləşmə nəyin nəticəsidir?",o:["Yalnız vulkan püskürməsi","Parnik qazlarının artması","Günəş fəallığının azalması","Okean axınları"],a:1,cat:"Ümumi bilik",d:1},
+  {q:"Azərbaycanda ali təhsilin dövlət dili hansıdır?",o:["Rus","Azərbaycan","İngilis","Fransız"],a:1,cat:"Ümumi bilik",d:1},
+  {q:"Dünyada ən çox ziyarət edilən şəhər hansıdır?",o:["New York","London","Dubay","Bangkok"],a:3,cat:"Ümumi bilik",d:2},
+  {q:"İmam Qazalinin əsas fəaliyyət sahəsi nə olmuşdur?",o:["Tibb","Fəlsəfə və ilahiyyat","Riyaziyyat","Coğrafiya"],a:1,cat:"Ümumi bilik",d:2},
+  {q:"Şifahi ünsiyyətin yazılı ünsiyyətdən üstünlüyü nədir?",o:["Arxivlənir","Ani reaksiya və duyğu ötürülməsi","Daha rəsmidir","Uzağa çatır"],a:1,cat:"Ünsiyyət növləri",d:2},
+  {q:"Rəsmi məktubun hansı hissəsi ünvanı göstərir?",o:["Xitab","Başlıq","Bağlanış","Əlavə"],a:0,cat:"Yazılı ünsiyyət",d:2},
+  {q:"«Agenda» (iclas gündəliyi) nə üçün hazırlanır?",o:["Qonaqları sıralamaq","İclasın müzakirə mövzularını əvvəlcədən bildirmək","Yemək siyahısı","Hesabat yazmaq"],a:1,cat:"İdarəetmə",d:1},
+  {q:"«Minutes of meeting» nədir?",o:["Görüşün müddəti","İclas protokolu","Dəvətnamə","Gündəlik"],a:1,cat:"İdarəetmə",d:2},
+  {q:"Publika önündə nitq söyləyərkən ən çox yaşanan problem nədir?",o:["Çox gülmək","Sahnofrobia (səhnə qorxusu)","Çox tez danışmaq","Çoxlu sual soruşmaq"],a:1,cat:"Prezentasiya",d:1},
+  {q:"«Executive summary» hansı sənəddə olur?",o:["CV","Biznes hesabatı","E-poçt","Dəvətnamə"],a:1,cat:"Yazılı ünsiyyət",d:2},
+  {q:"Korporativ brendinq ünsiyyətlə necə bağlıdır?",o:["Bağlı deyil","Şirkətin hər ünsiyyətdə eyni dəyərləri çatdırması","Yalnız reklamdır","Loqo dizaynıdır"],a:1,cat:"İdarəetmə",d:3},
+  {q:"Hər gün ortalama neçə e-poçt göndərilir (dünya üzrə)?",o:["10 milyon","100 milyon","300 milyard","10 milyard"],a:2,cat:"Ümumi bilik",d:2},
+  {q:"«Assertiveness training» nə öyrədir?",o:["Aqressiv olmağı","Haqqını hörmətlə tələb etməyi","Sükutu","Sürətli danışmağı"],a:1,cat:"Bacarıqlar",d:2},
+  {q:"İşçinin motivasiyasında hansı amilin rolu daha böyükdür?",o:["Yalnız maaş","Tanınma, inkişaf imkanı və mühit","Ofis yeri","Yemək fasiləsi"],a:1,cat:"İdarəetmə",d:2},
+  {q:"Qərb iş mühitindəki «small talk» nədir?",o:["Texniki müzakirə","Münasibət qurmaq üçün adi söhbət","Şikayət","Mübahisə"],a:1,cat:"İş mədəniyyəti",d:2},
+  {q:"Korporativ ünsiyyətdə «tone of voice» nəyə aiddir?",o:["Müsiqi üslubu","Şirkətin ünsiyyətrəndə istifadə etdiyi dil tonu","Mikrofonun həcmi","Saat neçədə danışılır"],a:1,cat:"İdarəetmə",d:2},
+  {q:"«Cultural intelligence» (CQ) nədir?",o:["IQ növü","Mədəni fərqliliklərə uyğunlaşma bacarığı","Xarici dil biliyi","Seyahət təcrübəsi"],a:1,cat:"Mədəni fərqlər",d:3},
+  {q:"Avtoritar liderlik üslubu hansı ünsiyyət xüsusiyyətinə sahibdir?",o:["Açıq müzakirə","Bir istiqamətli, yuxarıdan aşağı əmr","Demokratik qərar","İşçi fikirlərini dinləmək"],a:1,cat:"Liderlik",d:2},
+  {q:"«360 dərəcə feedback» nədir?",o:["Yalnız rəhbərin qiymətləndirməsi","Həmkarlar, astlar və üstdən gələn çoxistiqamətli rəy","Müştəri sorğusu","Maliyyə auditi"],a:1,cat:"İdarəetmə",d:3},
+  {q:"Çıxış müsahibəsi (exit interview) nə üçündür?",o:["İşçini saxlamaq üçün","Şirkəti tərk edən işçidən rəy almaq üçün","Əmək haqqını yoxlamaq üçün","Sertifikat vermək üçün"],a:1,cat:"Karyera",d:2},
+  {q:"«Onboarding» prosesi nədir?",o:["İşdən çıxarma","Yeni işçinin şirkətə uyğunlaşma prosesi","Müştəri cəlbi","Audit prosesi"],a:1,cat:"Karyera",d:2},
+  {q:"Uzaqdan iş (remote work) zamanı ən çox ünsiyyət problemi nədir?",o:["İnternet bağlantısı","Görünməzlik və izolyasiya hissi","Vaxt fərqi","Ekran keyfiyyəti"],a:1,cat:"Rəqəmsal ünsiyyət",d:2},
+  {q:"Dünyada ən böyük iqtisadiyyat hansı ölkəyə aiddir?",o:["Çin","Almaniya","ABŞ","Hindistan"],a:2,cat:"Ümumi bilik",d:1},
+  {q:"«SDG» (Dayanıqlı İnkişaf Hədəfləri) neçə hədəfdən ibarətdir?",o:["10","17","21","7"],a:1,cat:"Ümumi bilik",d:2},
+  {q:"«Emotional labor» iş mühitindəki nəyi ifadə edir?",o:["Fiziki iş","Hissləri idarə edərək peşəkar davranış göstərmək","Emosional sarsıntı","Maaş artımı tələbi"],a:1,cat:"Psixologiya",d:3},
+  {q:"Dünyada ən çox danışılan ikinci dil hansıdır?",o:["Fransız","İspan","İngilis","Hind"],a:1,cat:"Ümumi bilik",d:2},
+  {q:"İş yerindəki «burn-out» (tükənmişlik) ünsiyyəti necə təsir edir?",o:["Ünsiyyəti gücləndirir","Ünsiyyəti ciddi şəkildə pozur","Heç bir əlaqə yoxdur","Yalnız fiziki yorğunluqdur"],a:1,cat:"Psixologiya",d:2},
+];
+
+let usedIndices = [];
+let currentGame = [];
+let state = {};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickQuestions() {
+  const byDiff = [[], [], []];
+  ALL_Q.forEach((q, i) => {
+    if (!usedIndices.includes(i)) byDiff[q.d - 1].push(i);
+  });
+  const d1 = shuffle(byDiff[0]);
+  const d2 = shuffle(byDiff[1]);
+  const d3 = shuffle(byDiff[2]);
+  const picked = [
+    ...d1.slice(0, 5),
+    ...d2.slice(0, 6),
+    ...d3.slice(0, 4),
+  ];
+  if (picked.length < 15) {
+    const all = shuffle([...d1, ...d2, ...d3].filter(i => !picked.includes(i)));
+    picked.push(...all.slice(0, 15 - picked.length));
+  }
+  usedIndices.push(...picked);
+  return picked.slice(0, 15).map(i => ALL_Q[i]);
+}
+
+function initGame() {
+  currentGame = pickQuestions();
+  state = {
+    qi: 0,
+    answered: false,
+    chosen: null,
+    lifelines: { fifty: false, friend: false, audience: false },
+    removed: [],
+    prizeLevel: 0,
+    popup: null,
+  };
+  render();
+}
+
+function renderPrizes() {
+  const el = document.getElementById('prizes');
+  el.innerHTML = PRIZES.map((p, i) => {
+    let cls = 'pp';
+    if (SAFE.includes(i)) cls += ' safe';
+    if (i < state.prizeLevel) cls += ' passed';
+    if (i === state.prizeLevel) cls += ' active';
+    return `<span class="${cls}">${p}</span>`;
+  }).join('');
+}
+
+function render() {
+  renderPrizes();
+  const app = document.getElementById('app');
+  if (state.qi >= 15) { renderResult(true); return; }
+  const q = currentGame[state.qi];
+  const letters = ['A','B','C','D'];
+
+  let popup = '';
+  if (state.popup) {
+    popup = `<div class="popup"><div class="popup-title">${state.popup.title}</div>${state.popup.body}</div>`;
+  }
+
+  let walkNote = '';
+  const safeIdx = SAFE.filter(s => s < state.qi);
+  const safeLevel = safeIdx.length ? PRIZES[safeIdx[safeIdx.length - 1]] : '0₼';
+  if (state.qi > 0) {
+    walkNote = `<div class="walk-note">Oyunu tərk etsəniz: <b>${safeLevel}</b> qazanırsınız</div>`;
+  }
+
+  const opts = q.o.map((opt, i) => {
+    let cls = 'obtn';
+    if (state.removed.includes(i)) cls += ' removed';
+    if (state.answered) {
+      if (i === q.a) cls += ' correct';
+      else if (i === state.chosen && i !== q.a) cls += ' wrong';
+    }
+    if (state.popup && state.popup.highlight === i && !state.answered) cls += ' highlight';
+    return `<button class="${cls}" onclick="choose(${i})" ${state.answered ? 'disabled' : ''}>
+      <span class="oltr">${letters[i]}</span><span>${opt}</span>
+    </button>`;
+  }).join('');
+
+  app.innerHTML = `
+    ${popup}
+    <div class="qcard">
+      <div class="qmeta">
+        <span class="badge">${q.d === 1 ? 'Asan' : q.d === 2 ? 'Orta' : 'Çətin'}</span>
+        <span class="badge cat">${q.cat}</span>
+        <span class="qnum">Sual ${state.qi + 1} / 15</span>
+      </div>
+      <p class="qtxt">${q.q}</p>
+    </div>
+    <div class="ogrid">${opts}</div>
+    <div class="lls">
+      <button class="ll ${state.lifelines.fifty ? 'used' : ''}" onclick="useFifty()" ${state.answered || state.lifelines.fifty ? 'disabled' : ''}>
+        <span class="ll-icon">&#189;</span> 50/50
+      </button>
+      <button class="ll ${state.lifelines.friend ? 'used' : ''}" onclick="useFriend()" ${state.answered || state.lifelines.friend ? 'disabled' : ''}>
+        <span class="ll-icon">&#128222;</span> Dosta zəng
+      </button>
+      <button class="ll ${state.lifelines.audience ? 'used' : ''}" onclick="useAudience()" ${state.answered || state.lifelines.audience ? 'disabled' : ''}>
+        <span class="ll-icon">&#128100;</span> Auditoriya
+      </button>
+    </div>
+    ${walkNote}
+    <div class="acts">
+      ${state.answered
+        ? (state.chosen === q.a || state.qi < 14
+            ? `<button class="abtn primary" onclick="nextQ()">${state.qi < 14 && state.chosen === q.a ? 'Növbəti sual &rarr;' : 'Nəticəyə bax'}</button>`
+            : `<button class="abtn primary" onclick="endGame(false)">Nəticəyə bax</button>`)
+        : `<button class="abtn" onclick="endGame(false)">Oynadan çıx (${safeLevel})</button>`}
+    </div>
+  `;
+}
+
+function choose(i) {
+  if (state.answered) return;
+  state.chosen = i;
+  state.answered = true;
+  state.popup = null;
+  const q = currentGame[state.qi];
+  if (i === q.a) {
+    state.prizeLevel = state.qi + 1;
+  }
+  render();
+  if (i === q.a && state.qi >= 14) {
+    setTimeout(() => renderResult(true), 600);
+  } else if (i !== q.a) {
+    setTimeout(() => renderResult(false), 700);
+  }
+}
+
+function nextQ() {
+  state.qi++;
+  state.answered = false;
+  state.chosen = null;
+  state.removed = [];
+  state.popup = null;
+  render();
+}
+
+function endGame(won) {
+  renderResult(won !== undefined ? won : false);
+}
+
+function useFifty() {
+  if (state.lifelines.fifty || state.answered) return;
+  state.lifelines.fifty = true;
+  state.popup = null;
+  const q = currentGame[state.qi];
+  const wrong = [0,1,2,3].filter(i => i !== q.a);
+  const toRemove = shuffle(wrong).slice(0, 2);
+  state.removed = toRemove;
+  render();
+}
+
+function useFriend() {
+  if (state.lifelines.friend || state.answered) return;
+  state.lifelines.friend = true;
+  const q = currentGame[state.qi];
+  const correct = q.o[q.a];
+  const confidentPct = Math.floor(Math.random() * 15) + 75;
+  const names = ["Aytən","Nicat","Rauf","Günel","Tural","Leyla","Əli","Nərmin"];
+  const name = names[Math.floor(Math.random() * names.length)];
+  state.popup = {
+    title: `📞 ${name} ilə əlaqə quruldu...`,
+    body: `"Hmm, bu sual haqda düşündüm... Məncə cavab <b>${correct}</b> olmalıdır. Bundan ${confidentPct}% əminam. Amma yenə özün qərar ver!"`,
+    highlight: q.a,
+  };
+  render();
+}
+
+function useAudience() {
+  if (state.lifelines.audience || state.answered) return;
+  state.lifelines.audience = true;
+  const q = currentGame[state.qi];
+  const available = [0,1,2,3].filter(i => !state.removed.includes(i));
+  let total = 100;
+  const votes = {};
+  const correctPct = Math.floor(Math.random() * 20) + 55;
+  votes[q.a] = correctPct;
+  total -= correctPct;
+  const others = available.filter(i => i !== q.a);
+  others.forEach((o, idx) => {
+    if (idx === others.length - 1) {
+      votes[o] = total;
+    } else {
+      const v = Math.floor(Math.random() * (total / others.length * 1.5));
+      votes[o] = Math.min(v, total - (others.length - idx - 1));
+      total -= votes[o];
+    }
+  });
+  const bars = [0,1,2,3].map(i => {
+    if (state.removed.includes(i)) return '';
+    const pct = votes[i] || 0;
+    return `<div style="display:flex;align-items:center;gap:8px;margin:4px 0;">
+      <span style="font-size:12px;font-weight:600;min-width:14px;">${LETTERS[i]}</span>
+      <div style="flex:1;height:14px;background:var(--bg);border-radius:4px;overflow:hidden;border:0.5px solid var(--border);">
+        <div style="height:100%;width:${pct}%;background:#1D9E75;border-radius:4px;"></div>
+      </div>
+      <span style="font-size:12px;min-width:30px;text-align:right;">${pct}%</span>
+    </div>`;
+  }).join('');
+  state.popup = {
+    title: '👥 Auditoriya səsverməsi',
+    body: bars,
+    highlight: null,
+  };
+  render();
+}
+
+function renderResult(won) {
+  renderPrizes();
+  const app = document.getElementById('app');
+  const safeIdx = SAFE.filter(s => s < state.qi);
+  const finalSafe = safeIdx.length ? PRIZES[safeIdx[safeIdx.length - 1]] : '0₼';
+  const prize = won ? PRIZES[14] : (state.prizeLevel > 0 ? PRIZES[state.prizeLevel - 1] : finalSafe);
+
+  const remaining = ALL_Q.length - usedIndices.length;
+  const restartNote = remaining < 15
+    ? `<p style="font-size:12px;color:var(--text3);margin-top:8px;">Sual bankı yenilənir (${ALL_Q.length} sualdan ${usedIndices.length} istifadə edilib)</p>`
+    : `<p style="font-size:12px;color:var(--text3);margin-top:8px;">Növbəti oyunçu üçün ${remaining} sual qalıb</p>`;
+
+  let msg, icon;
+  if (won) { icon = '🏆'; msg = 'Təbriklər! Milyonçu oldunuz!'; }
+  else if (state.prizeLevel >= 10) { icon = '🌟'; msg = 'Əla nəticə!'; }
+  else if (state.prizeLevel >= 5) { icon = '👏'; msg = 'Yaxşı oynadınız!'; }
+  else { icon = '💪'; msg = 'Növbəti dəfə daha yaxşı olacaq!'; }
+
+  app.innerHTML = `
+    <div class="res">
+      <div class="res-icon">${icon}</div>
+      <div class="res-t">${msg}</div>
+      <div class="res-s">Siz ${state.qi} sual keçdiniz.</div>
+      <div class="res-p">${prize}</div>
+      <div class="res-stat">
+        <span>Suallar: <b>${state.qi}/15</b></span>
+        <span>Səviyyə: <b>${state.prizeLevel}/15</b></span>
+      </div>
+      ${restartNote}
+      <div class="divider"></div>
+      <div class="acts" style="margin-top:1rem;">
+        <button class="abtn primary" onclick="initGame()">Yeni oyunçu &rarr;</button>
+        <button class="abtn" onclick="resetAll()">Sual bankını sıfırla</button>
+      </div>
+    </div>
+  `;
+}
+
+function resetAll() {
+  usedIndices = [];
+  initGame();
+}
+
+initGame();
+</script>
+</body>
+</html>
